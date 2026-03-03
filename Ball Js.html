@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ball project</title>
+        <style>
+            body{
+                margin: 0;
+                overflow: hidden;
+            }
+            button{
+                margin: 10px;
+            }
+            #ball{
+                height: 40px;
+                position: relative;
+            }
+        </style>
+    </head>
+    <body >
+        <h1>Ball project</h1>
+        <div>
+            <button onclick="start()">Start</button>
+            <button onclick="pause()">Pause</button>
+            <button onclick="reset()">Reset</button>
+        </div>
+        <img id="ball" src="Ball Asset/ball.gif" onclick="pause()" alt="">
+    </body>
+    <script>
+        var ball=document.getElementById("ball");
+        var x=0;
+        var y=0;
+        var i;
+        var flag=false;
+        function start(){
+            i=setInterval(()=>{
+                if(flag){
+                    y-=1;
+                    if(y==0){
+                        flag=false;
+                    }
+                }else{
+                    y+=1;
+                    if(y==window.innerHeight-160){
+                        flag=true;
+                    }
+                }
+                x+=1;
+                if(x==window.innerWidth){
+                    x=0;
+                }
+                ball.style.left=x+"px";
+                ball.style.top=y+"px";
+            },1);
+        }
+        function pause(){
+           clearInterval(i);
+        }
+        function reset(){
+            clearInterval(i);
+            x=0;
+            y=0;
+            ball.style.left=x+"px";
+            ball.style.top=y+"px";
+        }
+    </script>
+</html>
